@@ -12,6 +12,7 @@ import httpx
 
 CACHE_DIR = Path(__file__).parent / "cache"
 TRANSLATION_CACHE_FILE = CACHE_DIR / "translations.json"
+SEED_CACHE_FILE = Path(__file__).parent / "demo_translations.json"
 
 MODEL_RATES_PER_MIN = {
     "iris.5.glimpse": 0.05,
@@ -23,12 +24,18 @@ MODEL_RATES_PER_MIN = {
 
 def _load_cache() -> Dict[str, Any]:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    merged: Dict[str, Any] = {}
+    if SEED_CACHE_FILE.exists():
+        try:
+            merged.update(json.loads(SEED_CACHE_FILE.read_text(encoding="utf-8")))
+        except Exception:
+            pass
     if TRANSLATION_CACHE_FILE.exists():
         try:
-            return json.loads(TRANSLATION_CACHE_FILE.read_text(encoding="utf-8"))
+            merged.update(json.loads(TRANSLATION_CACHE_FILE.read_text(encoding="utf-8")))
         except Exception:
-            return {}
-    return {}
+            pass
+    return merged
 
 
 def _save_cache(data: Dict[str, Any]) -> None:
