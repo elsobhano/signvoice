@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: signvoice-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SIGN_SPEAK_API_KEY
+        sync: false
+      - key: SIGN_SPEAK_BASE_URL
+        value: https://api.sign-speak.com
+      - key: DEFAULT_IRIS_MODEL
+        value: iris.5.glance
+      - key: MAX_LIVE_CALLS_PER_SESSION
+        value: "15"
+      - key: TTS_ENGINE
+        value: edge
