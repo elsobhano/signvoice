@@ -4,7 +4,8 @@
 
 Built for the **IRIS 5 Hackathon** (Sign-Speak, December 2026).
 
-### Live Demo
+### Live Demo & Video
+* **Demo Video (YouTube):** https://youtu.be/Yq5lBtDmOtg
 * **Web App (Vercel):** https://signvoice-chi.vercel.app/
 * **Backend API (Render):** https://signvoice-api.onrender.com/api/health *(Note: Render free tier may take ~30s to wake on the first request)*
 
